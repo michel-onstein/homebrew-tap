@@ -15,11 +15,13 @@
 # Stanza grouping, the alphabetised `zap` array and the frozen-string comment
 # are all its doing, so keep them when editing.
 cask "vbx" do
-  version "0.1.0"
-  sha256 "daef05239735c78e2d41af932d37be1b224b1792d311a9fd445de635efccb6fa"
+  version "0.45.0"
+  sha256 "d4ad696b0affd2da8a7a6f64344ba596c164ad5347fd24e21aeb25182400432a"
 
-  url "https://github.com/michel-onstein/vbx/releases/download/0.1.0/vbx-0.1.0.dmg",
-      verified: "github.com/michel-onstein/vbx/"
+  # `#{version}` rather than the number: `brew audit` reads a URL with no
+  # interpolation as *unversioned* and then demands `sha256 :no_check`, which
+  # would switch the checksum off altogether.
+  url "https://github.com/michel-onstein/vbx/releases/download/#{version}/vbx-#{version}.dmg"
   name "Visual Beads"
   # No platform in a cask description — `Cask/Desc` rejects "macOS" here, since
   # every cask is macOS.
@@ -31,7 +33,9 @@ cask "vbx" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  # The bare symbol already means "this version or newer"; `>= :sonoma` says the
+  # same thing and `brew style` rejects it.
+  depends_on macos: :sonoma
 
   # The bundle on disk is vbx.app — `vbx` is the short form that names the
   # executable, the bundle identifier and the URL scheme. Finder shows it as

@@ -15,8 +15,8 @@
 # Stanza grouping, the alphabetised `zap` array and the frozen-string comment
 # are all its doing, so keep them when editing.
 cask "vbx" do
-  version "0.45.0"
-  sha256 "d4ad696b0affd2da8a7a6f64344ba596c164ad5347fd24e21aeb25182400432a"
+  version "0.45.1"
+  sha256 "629ba00cd4730b88bce9ecb4bd4f8610347add012d0f6d8e8ea9cdd45472a3c3"
 
   # `#{version}` rather than the number: `brew audit` reads a URL with no
   # interpolation as *unversioned* and then demands `sha256 :no_check`, which
